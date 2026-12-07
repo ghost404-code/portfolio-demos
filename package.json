@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-demos",
+  "version": "1.0.0",
+  "description": "Demo showcase websites (dentist, lawyer, speech therapist, accounting firm)",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/styles.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/css/styles.css --watch",
+    "serve": "python -m http.server 5173"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "lucide": "^0.468.0",
+    "motion": "^11.18.2"
+  },
+  "private": true
+}

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@source "../**/*.html";
+@source "../assets/js/main.js";
+
+/* Each page sets --c-* and --f-* in its <head>; Tailwind exposes them as utilities
+   (bg-brand, text-ink, bg-brand/10, font-display ...). */
+@theme inline {
+  --color-brand: var(--c-brand);
+  --color-brand-dark: var(--c-brand-dark);
+  --color-brand-soft: var(--c-brand-soft);
+  --color-accent: var(--c-accent);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-paper: var(--c-paper);
+  --color-card: var(--c-card);
+  --color-line: var(--c-line);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-paper text-ink font-body antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: color-mix(in oklab, var(--c-brand) 25%, transparent); }
+  section[id] { scroll-margin-top: 5.5rem; }
+  :focus-visible { outline: 2px solid var(--c-brand); outline-offset: 3px; border-radius: 6px; }
+  [data-lucide] { width: 1.25em; height: 1.25em; stroke-width: 1.75; }
+}
+
+/* Hidden only when JS runs, so the page is still readable without JS */
+.js [data-reveal], .js [data-stagger] > *, .js [data-hero] > * { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-stagger] > *, .js [data-hero] > * { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-300 will-change-transform active:scale-[.97]; }
+@utility btn-primary { @apply btn bg-brand text-white shadow-lg shadow-brand/30 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-xl hover:shadow-brand/40; }
+@utility btn-ghost { @apply btn border border-line bg-card/70 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand; }
+@utility eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.14em] text-brand; }
+@utility h-section { @apply font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl; }
+@utility lead { @apply text-base leading-relaxed text-muted sm:text-lg text-pretty; }
+@utility card { @apply rounded-3xl border border-line bg-card p-6 shadow-sm transition duration-500 sm:p-8; }
+@utility card-hover { @apply hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-2xl hover:shadow-brand/10; }
+@utility icon-box { @apply grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/10 text-brand text-xl transition duration-500; }
+@utility nav-link {
+  @apply relative text-sm font-medium text-muted transition hover:text-ink;
+  &::after { content: ""; @apply absolute -bottom-1.5 left-0 h-0.5 w-0 rounded-full bg-brand transition-all duration-300; }
+  &:hover::after, &.active::after { @apply w-full; }
+  &.active { @apply text-ink; }
+}
+@utility field { @apply w-full rounded-2xl border border-line bg-paper px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/15; }
+
+/* Header state */
+[data-header].scrolled { @apply border-line bg-card/80 shadow-lg shadow-black/5 backdrop-blur-xl; }
+
+/* Accordion: animated height with grid rows */
+[data-acc-panel] { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22,1,.36,1); }
+[data-acc-panel] > div { overflow: hidden; }
+[data-acc].open [data-acc-panel] { grid-template-rows: 1fr; }
+[data-acc] [data-acc-icon] { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+[data-acc].open [data-acc-icon] { transform: rotate(45deg); }
+
+/* Ambient animations */
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-40px) scale(1.08); } 66% { transform: translate(-25px,20px) scale(.95); } }
+.blob { animation: blob 16s ease-in-out infinite; filter: blur(60px); }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.floaty-slow { animation: floaty 8s ease-in-out infinite; animation-delay: -3s; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.8); opacity: 0; } }
+.ping-soft::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping-soft 2s cubic-bezier(0,0,.2,1) infinite; z-index: -1; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 30s linear infinite; }
+
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.dot-grid { background-image: radial-gradient(color-mix(in oklab, var(--c-ink) 12%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+.text-gradient { background: linear-gradient(110deg, var(--c-brand), var(--c-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mask-fade-x { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+
+/* Split words (hero headline) */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.word > span { display: inline-block; will-change: transform; }
+
+/* Mobile menu */
+[data-menu] { display: none; }
+[data-menu].open { display: block; }
+
+/* 3D tilt needs perspective on the parent */
+:has(> [data-tilt]) { perspective: 1200px; }
+
+/* Keep gradient text after the headline is split into words */
+.text-gradient .word > span { background-image: linear-gradient(110deg, var(--c-brand), var(--c-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }

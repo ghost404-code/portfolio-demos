@@ -39,8 +39,7 @@ git branch -M main
 git remote add origin https://github.com/<your-user>/portfolio-demos.git
 git push -u origin main
 ```
-**Vercel:** vercel.com → *Add New Project* → import the repo → Framework preset **Other** → Deploy.
-(Vercel runs `npm run build` automatically; the site is served from the root.)
+**Vercel:** vercel.com → *Add New Project* → import the repo → Framework preset **Other** → Deploy. `vercel.json` already sets the build command (`npm run build`) and the output folder (`dist`).
 Your links will be `https://<project>.vercel.app/dentiste/` and so on.
 
 ## Turn a demo into a real client site

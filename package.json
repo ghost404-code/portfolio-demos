@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Demo showcase websites (dentist, lawyer, speech therapist, accounting firm)",
   "scripts": {
-    "build": "tailwindcss -i src/input.css -o assets/css/styles.css --minify",
+    "build": "tailwindcss -i src/input.css -o assets/css/styles.css --minify && node scripts/dist.mjs",
     "dev": "tailwindcss -i src/input.css -o assets/css/styles.css --watch",
     "serve": "python -m http.server 5173"
   },
